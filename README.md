@@ -1,8 +1,26 @@
 # Gestión de eventos
 
 Sistema para que un trabajador administre eventos y registre participantes.
-El backend está construido con Express y PostgreSQL. El frontend se conectará a
-esta API REST.
+El backend está construido con Express y PostgreSQL. El frontend está
+construido con Next.js y consume la API REST del backend.
+
+## Integrantes
+
+| Rol | Nombre | Responsabilidad principal |
+| --- | --- | --- |
+| Integrante 1 | ____________________ | Coordinación general y administración del repositorio |
+| Integrante 2 | ____________________ | Arquitectura, navegación y estructura del frontend |
+| Integrante 3 | ____________________ | Componentes, formularios y diseño de interfaz |
+| Integrante 4 | ____________________ | Servicios REST y desarrollo del backend |
+| Integrante 5 | ____________________ | Pruebas, validaciones, documentación y control de calidad |
+
+## Caso desarrollado
+
+**Ejercicio 4: Sistema de Gestión de Eventos con Next.js y Express.**
+
+## Link de la grabación
+
+____________________ (pendiente)
 
 ## Funcionalidades del backend
 
@@ -14,6 +32,22 @@ esta API REST.
 - Mostrar indicadores generales para un dashboard.
 - Validar datos y devolver errores HTTP consistentes.
 - Probar todos los endpoints desde Swagger UI.
+
+## Funcionalidades del frontend
+
+- Catálogo de eventos con búsqueda por nombre y filtros por categoría y fecha.
+- Registro y edición de eventos mediante formulario con validaciones.
+- Detalle de cada evento con indicador de vacantes disponibles.
+- Registro de participantes por evento, bloqueado automáticamente cuando se
+  completa el aforo máximo.
+- Panel de indicadores (dashboard) con totales generales del sistema.
+- Manejo de estados de carga y mensajes de error en todas las vistas.
+- Diseño responsivo con Bootstrap.
+
+## Tecnologías
+
+- **Backend:** Node.js, Express 5, PostgreSQL, Swagger UI.
+- **Frontend:** Next.js (App Router), TypeScript, Bootstrap 5.
 
 ## Requisitos
 
@@ -29,19 +63,14 @@ Crear la base de datos desde pgAdmin o con `psql`:
 CREATE DATABASE gestion_eventos;
 ```
 
-Después, ejecutar el archivo `backend/database/schema.sql` dentro de esa base.
-Desde una terminal con `psql` disponible:
-
-```powershell
-psql -U postgres -d gestion_eventos -f backend/database/schema.sql
-```
-
+Después, ejecutar el archivo `backend/database/schema.sql` dentro de esa base
+(puede hacerse con `psql` o pegando el contenido en el Query Tool de pgAdmin).
 El esquema crea las tablas `eventos` y `participantes`, sus restricciones e
 índices. Debe ejecutarse una sola vez sobre una base nueva.
 
-## Configuración del backend
+## Configuración e instalación
 
-Entrar a la carpeta del backend e instalar las dependencias:
+### Backend
 
 ```powershell
 cd backend
@@ -61,20 +90,27 @@ DB_PASSWORD=tu_contrasena
 FRONTEND_URL=http://localhost:3000
 ```
 
-El archivo `.env` es local y está excluido de Git.
+### Frontend
+
+```powershell
+cd frontend
+npm install
+```
+
+Crear el archivo `frontend/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
 
 ## Ejecución
 
-Durante el desarrollo:
+Se necesitan dos terminales corriendo en paralelo.
+
+**Backend** (desde `backend/`):
 
 ```powershell
 npm run dev
-```
-
-Ejecución normal:
-
-```powershell
-npm start
 ```
 
 La API queda disponible en `http://localhost:4000`.
@@ -83,7 +119,15 @@ La API queda disponible en `http://localhost:4000`.
 - Swagger UI: `http://localhost:4000/api/docs`
 - Documento OpenAPI: `http://localhost:4000/api/docs.json`
 
-## Endpoints para el frontend
+**Frontend** (desde `frontend/`):
+
+```powershell
+npm run dev
+```
+
+La aplicación queda disponible en `http://localhost:3000`.
+
+## Endpoints del backend
 
 | Método | Endpoint | Uso |
 | --- | --- | --- |
@@ -125,25 +169,41 @@ Respuesta con error:
 Los errores de validación usan `400`, los registros inexistentes `404` y los
 conflictos como códigos o documentos duplicados y falta de vacantes usan `409`.
 
-## Estructura del backend
+## Estructura del proyecto
 
 ```text
-backend/
-├── database/
-│   └── schema.sql
-└── src/
-    ├── config/
-    ├── controllers/
-    ├── docs/
-    ├── middlewares/
-    ├── repositories/
-    ├── routes/
-    ├── services/
-    ├── validators/
-    ├── app.js
-    └── server.js
+Gestion-eventos/
+├── backend/
+│   ├── database/
+│   │   └── schema.sql
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── docs/
+│       ├── middlewares/
+│       ├── repositories/
+│       ├── routes/
+│       ├── services/
+│       ├── validators/
+│       ├── app.js
+│       └── server.js
+└── frontend/
+    ├── app/
+    │   ├── layout.tsx
+    │   ├── page.tsx
+    │   ├── eventos/
+    │   │   ├── nuevo/page.tsx
+    │   │   └── [id]/
+    │   │       ├── page.tsx
+    │   │       └── editar/page.tsx
+    │   └── dashboard/page.tsx
+    ├── components/
+    └── services/
 ```
 
-El flujo de cada solicitud es `route -> controller -> service -> repository ->
+El flujo del backend es `route -> controller -> service -> repository ->
 PostgreSQL`. Las validaciones y reglas de negocio se mantienen en la capa de
 servicios; las consultas SQL, en los repositorios.
+
+El frontend consume la API a través de la capa `services/`, que centraliza el
+manejo de errores y las llamadas HTTP.
