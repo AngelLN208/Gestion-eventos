@@ -8,11 +8,11 @@ construido con Next.js y consume la API REST del backend.
 
 | Rol | Nombre | Responsabilidad principal |
 | --- | --- | --- |
-| Integrante 1 | ____________________ | Coordinación general y administración del repositorio |
-| Integrante 2 | ____________________ | Arquitectura, navegación y estructura del frontend |
-| Integrante 3 | ____________________ | Componentes, formularios y diseño de interfaz |
-| Integrante 4 | ____________________ | Servicios REST y desarrollo del backend |
-| Integrante 5 | ____________________ | Pruebas, validaciones, documentación y control de calidad |
+| Integrante 1 | Miguel Angel Lizarme Navarro | Base de datos PostgreSQL, API REST con Express, validaciones y Swagger |
+| Integrante 2 | Richard Smith Girón Garcia| Arquitectura del frontend, componentes con Next.js, formularios y diseño responsivo |
+
+Ambos integrantes participaron en la integración entre frontend y backend, las
+pruebas funcionales, la documentación y la preparación de la exposición.
 
 ## Caso desarrollado
 
