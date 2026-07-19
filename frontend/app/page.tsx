@@ -31,6 +31,13 @@ export default function HomePage() {
     loadEvents();
   }, []);
 
+  // reduce: suma las vacantes disponibles de todos los eventos que están
+  // visibles en pantalla (respetando los filtros aplicados).
+  const totalVacantes = events.reduce(
+    (total, event) => total + event.vacantes_disponibles,
+    0
+  );
+
   return (
     <main className="container py-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
@@ -54,11 +61,17 @@ export default function HomePage() {
       ) : events.length === 0 ? (
         <p className="text-muted">No hay eventos registrados todavía.</p>
       ) : (
-        <div className="row">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
+        <>
+          <p className="text-muted small">
+            {events.length} evento(s) encontrados · {totalVacantes} vacante(s)
+            disponibles en total
+          </p>
+          <div className="row">
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        </>
       )}
     </main>
   );

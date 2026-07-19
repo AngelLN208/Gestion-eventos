@@ -110,6 +110,7 @@ export default function EventDetailPage() {
 
             <ParticipantForm
                 disabled={event.vacantes_disponibles <= 0}
+                existingParticipants={participants}
                 onSubmit={handleAddParticipant}
             />
 
