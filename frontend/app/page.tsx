@@ -28,7 +28,30 @@ export default function HomePage() {
   }
 
   useEffect(() => {
-    loadEvents();
+    let cancelled = false;
+
+    getEvents()
+      .then((data) => {
+        if (!cancelled) {
+          setEvents(data);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : "Error al cargar eventos"
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // reduce: suma las vacantes disponibles de todos los eventos que están

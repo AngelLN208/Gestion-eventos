@@ -43,8 +43,33 @@ export default function EventDetailPage() {
     }
 
     useEffect(() => {
-        loadData();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        let cancelled = false;
+
+        Promise.all([getEvent(id), getParticipants(id)])
+            .then(([eventData, participantsData]) => {
+                if (cancelled) return;
+
+                setEvent(eventData);
+                setParticipants(participantsData);
+            })
+            .catch((err) => {
+                if (!cancelled) {
+                    setError(
+                        err instanceof Error
+                            ? err.message
+                            : "Error al cargar el evento"
+                    );
+                }
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, [id]);
 
     async function handleAddParticipant(data: ParticipantInput) {
